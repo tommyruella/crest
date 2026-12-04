@@ -342,7 +342,7 @@ final class BrowserPageTranslation {
             status = String(localized: "Automatically translating to \(targetName)…")
             // This session cannot request downloads or present consent UI.
             let installedSession: TranslationSession
-            if #available(iOS 26.4, macOS 26.4, *), usesLowLatency(from: sourceID, to: target.minimalIdentifier) {
+            if #available(iOS 18.6, macOS 15.0, *), usesLowLatency(from: sourceID, to: target.minimalIdentifier) {
                 installedSession = TranslationSession(
                     installedSource: source, target: target, preferredStrategy: .lowLatency)
             } else {
@@ -384,7 +384,7 @@ final class BrowserPageTranslation {
             var next = lastConfiguration ?? .init()
             next.source = sourceID.isEmpty ? nil : .init(identifier: sourceID)
             next.target = .init(identifier: targetID)
-            if #available(iOS 26.4, macOS 26.4, *) {
+            if #available(iOS 18.6, macOS 15.0, *) {
                 next.preferredStrategy = usesLowLatency(from: sourceID, to: targetID) ? .lowLatency : .highFidelity
             }
             next.invalidate()

@@ -11,7 +11,7 @@ struct MobileHistorySwipeIndicator: View {
             .font(.body.weight(.semibold))
             .foregroundStyle(isArmed ? Color.primary : Color.secondary)
             .frame(width: CrestLayout.minimumHitTarget, height: CrestLayout.minimumHitTarget)
-            .glassEffect(.regular, in: .circle)
+            .background(.ultraThinMaterial)
             .accessibilityHidden(true)
     }
 }

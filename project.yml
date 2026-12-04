@@ -381,7 +381,7 @@ targets:
         "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": CrestNative/Apple/Composition/MobileCloudReview.entitlements
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: CrestMobile/Configuration/CrestMobile-Info.plist
-        IPHONEOS_DEPLOYMENT_TARGET: "26.1"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.6"
         CREST_MOBILE_BUNDLE_IDENTIFIER: com.pauldavis.crest.mobile-native-core
         PRODUCT_BUNDLE_IDENTIFIER: "$(CREST_MOBILE_BUNDLE_IDENTIFIER)"
         PRODUCT_MODULE_NAME: CrestMobile
@@ -434,7 +434,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: CrestMobile/Configuration/CrestMobile.entitlements
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: CrestMobile/Configuration/CrestMobile-Info.plist
-        IPHONEOS_DEPLOYMENT_TARGET: "26.1"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.6"
         CREST_MOBILE_BUNDLE_IDENTIFIER: com.pauldavis.crest
         PRODUCT_BUNDLE_IDENTIFIER: "$(CREST_MOBILE_BUNDLE_IDENTIFIER)"
         PRODUCT_MODULE_NAME: CrestMobile
@@ -457,7 +457,7 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: CrestShareExtension/Info.plist
-        IPHONEOS_DEPLOYMENT_TARGET: "26.1"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.6"
         CREST_MOBILE_BUNDLE_IDENTIFIER: com.pauldavis.crest
         PRODUCT_BUNDLE_IDENTIFIER: $(CREST_MOBILE_BUNDLE_IDENTIFIER).share
         PRODUCT_MODULE_NAME: CrestShareExtension

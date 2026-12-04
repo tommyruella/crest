@@ -247,7 +247,7 @@ struct MobileSetupSteps: View {
                 if let leading = state.walk.leading {
                     BrowserSetupWalkButton(offered: leading) { press(leading) }
                         .buttonStyle(.crestSecondary)
-                        .glassEffect(.regular, in: .capsule)
+                        .background(.ultraThinMaterial)
                 }
                 Spacer(minLength: 0)
                 if isFinishing { ProgressView() }

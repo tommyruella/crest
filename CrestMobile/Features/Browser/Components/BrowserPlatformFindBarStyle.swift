@@ -6,6 +6,6 @@ struct BrowserPlatformFindBarStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .buttonStyle(.plain)
-            .glassEffect(.regular, in: .capsule)
+            .background(.ultraThinMaterial)
     }
 }

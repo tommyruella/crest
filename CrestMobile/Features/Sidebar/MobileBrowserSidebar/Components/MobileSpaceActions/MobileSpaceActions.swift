@@ -24,7 +24,7 @@ struct MobileSpaceActions<Leading: View>: View {
         .buttonStyle(MobileSpaceUtilityButtonLabel.capsuleButtonStyle)
         .controlSize(.large)
         .padding(CrestSpacing.extraSmall)
-        .glassEffect(.regular, in: .capsule)
+        .background(.ultraThinMaterial)
     }
 }
 

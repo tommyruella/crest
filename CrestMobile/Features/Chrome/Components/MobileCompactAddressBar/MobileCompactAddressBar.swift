@@ -143,7 +143,7 @@ struct MobileCompactAddressBar: View {
         .animation(commandPaletteHandoff.fieldAnimation.unlessReducingMotion(reduceMotion)) {
             $0.opacity(isPaletteShown ? 0 : 1)
         }
-        .glassEffect(isPaletteShown ? .identity : .regular.interactive(), in: fieldShape)
+        .background(.ultraThinMaterial), in: fieldShape)
         .anchorPreference(key: MobileCompactCommandPaletteLayer.FieldAnchor.self, value: .bounds) { $0 }
         .background { commandPaletteAnchor }
         .allowsHitTesting(!isPaletteShown)

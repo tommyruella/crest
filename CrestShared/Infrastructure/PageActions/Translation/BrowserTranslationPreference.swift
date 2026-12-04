@@ -38,7 +38,7 @@ enum BrowserTranslationPreference {
     @MainActor private static let standardAvailability = LanguageAvailability()
     /// Apple's low-latency models, or its default model where they don't exist.
     @MainActor private static let lowLatencyAvailability: LanguageAvailability = {
-        guard #available(iOS 26.4, macOS 26.4, *) else { return standardAvailability }
+        guard #available(iOS 18.6, macOS 15.0, *) else { return standardAvailability }
         return LanguageAvailability(preferredStrategy: .lowLatency)
     }()
 
@@ -46,7 +46,7 @@ enum BrowserTranslationPreference {
 
     @MainActor static func languages() async -> Languages {
         let general = await standardAvailability.supportedLanguages
-        guard #available(iOS 26.4, macOS 26.4, *) else { return Languages(all: general, lowLatencyIDs: []) }
+        guard #available(iOS 18.6, macOS 15.0, *) else { return Languages(all: general, lowLatencyIDs: []) }
         let lowLatency = await lowLatencyAvailability.supportedLanguages
         let lowLatencyIDs = Set(lowLatency.map(\.minimalIdentifier))
         let generalIDs = Set(general.map(\.minimalIdentifier))

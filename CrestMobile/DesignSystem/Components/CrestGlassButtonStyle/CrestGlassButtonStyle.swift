@@ -39,7 +39,7 @@ private struct CrestGlassButtonSurface: View {
             )
             .frame(width: diameter, height: diameter)
             .contentShape(.circle)
-            .glassEffect(wearsGlass ? .regular.interactive() : .identity, in: .circle)
+            .background(.ultraThinMaterial, in: .circle)
     }
 }
 
@@ -48,7 +48,7 @@ extension View {
     /// a group of controls that share one piece of it, or a chip that is a
     /// control of its own.
     func crestInteractiveGlass(in shape: some Shape) -> some View {
-        glassEffect(.regular.interactive(), in: shape)
+        background(.ultraThinMaterial, in: shape)
     }
 }
 
