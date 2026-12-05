@@ -37,7 +37,7 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p build/Payload
-          cp -r build/DerivedData/Build/Products/Release-iphoneos/CrestMobile.app build/Payload/
+          cp -r build/DerivedData/Build/Products/Release-iphoneos/Crest.app build/Payload/
           cd build && zip -r CrestMobile-unsigned.ipa Payload
 
       - name: Upload artifact
