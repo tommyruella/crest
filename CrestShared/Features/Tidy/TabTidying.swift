@@ -206,7 +206,13 @@ final class TabTidying {
             } catch {
                 failed = !Task.isCancelled
                 if failed {
-                    DiagnosticLog.tidy.error("Tidy couldn't sort tabs: \(TidyTabDescriptions.loggedName(of: error))")
+                    let errorName: String
+                    if #available(iOS 26.0, *) {
+                        errorName = TidyTabDescriptions.loggedName(of: error)
+                    } else {
+                        errorName = String(describing: error)
+                    }
+                    DiagnosticLog.tidy.error("Tidy couldn't sort tabs: \(errorName)")
                 }
             }
             runs[spaceID] = nil
@@ -231,7 +237,7 @@ final class TabTidying {
         }
         let finder = TidyTopicFinder(
             embedder: embedder, keyphrases: Dictionary(written, uniquingKeysWith: { first, _ in first }))
-        if #available(iOS 26.0, *) { return try await (descriptions as? TidyTabDescriptions)?.pausing { try await TidyTopicFinder().topics(for: tidied) } ?? [] } else { return [] }
+        if #available(iOS 26.0, *) { return try await (descriptions as? TidyTabDescriptions)?.pausing { try await finder.topics(for: tidied) } ?? [] } else { return [] }
     }
 
     /// `topics` without the tabs that are no longer loose web pages in
