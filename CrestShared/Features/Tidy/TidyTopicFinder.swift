@@ -91,6 +91,7 @@ struct TidyTopicFinder: Sendable {
 
     /// Loads the model ahead of a likely Tidy, which saves about a second on
     /// the first one.
+    @available(iOS 26.0, *)
     static func prewarm() {
         LanguageModelSession(model: namingModel, instructions: namingInstructions).prewarm()
     }

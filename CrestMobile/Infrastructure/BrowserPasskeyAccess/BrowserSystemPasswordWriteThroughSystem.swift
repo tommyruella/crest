@@ -40,7 +40,7 @@ enum BrowserSystemPasswordWriteThroughSystem {
         guard let anchor else {
             throw BrowserSystemPasswordWriteThroughError.missingPresentationAnchor
         }
-        guard #available(iOS 18.6, *),
+        guard #available(iOS 26.2, *),
             let url = URL(string: candidate.origin.description),
             let scope = ASAutoFillURLScope(url: url)
         else {
