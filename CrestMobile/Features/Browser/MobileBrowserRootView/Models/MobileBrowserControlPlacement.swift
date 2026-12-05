@@ -23,12 +23,6 @@ struct MobileBrowserControlPlacement: Equatable, Sendable {
 
         let stepsBelowHighest: Int
 
-        @available(iOS 27.0, *)
-        var visibilityPriority: ToolbarItemVisibilityPriority {
-            (0..<stepsBelowHighest).reduce(.high) { priority, _ in
-                ToolbarItemVisibilityPriority(lowerThan: priority)
-            }
-        }
     }
 
     // MARK: - Static Variables
@@ -142,10 +136,6 @@ extension ToolbarContent {
     /// system ranks a bar's items.
     @ToolbarContentBuilder
     func collapsing(at rank: MobileBrowserControlPlacement.Rank) -> some ToolbarContent {
-        if #available(iOS 27.0, *) {
-            visibilityPriority(rank.visibilityPriority)
-        } else {
-            self
-        }
+        self
     }
 }

@@ -46,7 +46,7 @@ final class TabTidying {
     // MARK: - Variables
 
     let wordTable: TidyWordTable
-    private let descriptions = TidyTabDescriptions()
+    private let descriptions: Any? = nil
     @ObservationIgnored private var preferences: BrowserAppPreferenceStore?
 
     /// Whether the person turned Tidy on. Turning it off stops a Tidy under
@@ -112,7 +112,7 @@ final class TabTidying {
         } else if canRun {
             wordTable.load()
         } else {
-            descriptions.stopDescribing()
+            if #available(iOS 26.0, *) { (descriptions as? TidyTabDescriptions)?.stopDescribing() }
         }
     }
 
@@ -121,7 +121,7 @@ final class TabTidying {
     private func stopAll() {
         settingChanges.withLock { $0 += 1 }
         for run in runs.values { run.cancel() }
-        descriptions.forgetAll()
+        if #available(iOS 26.0, *) { (descriptions as? TidyTabDescriptions)?.forgetAll() }
         wordTable.remove()
     }
 
@@ -171,7 +171,7 @@ final class TabTidying {
     /// Forgets every keyphrase, which describe what the person browsed, as
     /// when history is cleared.
     func forgetDescriptions() {
-        descriptions.forgetAll()
+        if #available(iOS 26.0, *) { (descriptions as? TidyTabDescriptions)?.forgetAll() }
     }
 
     /// Loads the model ahead of a likely Tidy.
@@ -227,11 +227,11 @@ final class TabTidying {
         guard #available(macOS 26, *), isReady, let embedder = wordTable.embedder else { throw TidyUnavailable() }
         let tidied = Array(candidates.prefix(Self.maximumTidiedTabCount))
         let written = tidied.compactMap { candidate in
-            descriptions.keyphrases(for: candidate).map { (candidate.modelDescription, $0) }
+            if #available(iOS 26.0, *) { return (descriptions as? TidyTabDescriptions)?.keyphrases(for: candidate).map { (candidate.modelDescription, $0) } } else { return nil }
         }
         let finder = TidyTopicFinder(
             embedder: embedder, keyphrases: Dictionary(written, uniquingKeysWith: { first, _ in first }))
-        return try await descriptions.pausing { try await finder.topics(for: tidied) }
+        if #available(iOS 26.0, *) { return try await (descriptions as? TidyTabDescriptions)?.pausing { try await TidyTopicFinder().topics(for: tidied) } ?? [] } else { return [] }
     }
 
     /// `topics` without the tabs that are no longer loose web pages in

@@ -22,6 +22,7 @@ private struct TidyDescriptionRequest {
 /// Space's are not either: each tab is checked against its Space's lock just
 /// before it is described.
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 final class TidyTabDescriptions {
     // MARK: - Static Variables
 
@@ -36,6 +37,7 @@ final class TidyTabDescriptions {
 
     /// Five short lines with room to spare, which stops a runaway answer.
     @available(macOS 26, *)
+    @available(iOS 26.0, macOS 26.0, *)
     private static var options: GenerationOptions {
         GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 128)
     }

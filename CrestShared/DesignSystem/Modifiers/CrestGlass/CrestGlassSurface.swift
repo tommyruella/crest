@@ -13,22 +13,13 @@ struct CrestGlassSurface<SurfaceShape: Shape>: ViewModifier {
 
     @State private var isHovering = false
 
-    @available(macOS 26, *)
-    private var glass: Glass {
-        (tint.map { Glass.regular.tint($0) } ?? .regular).interactive()
-    }
-
     @ViewBuilder
     func body(content: Content) -> some View {
-        if #available(macOS 26, *) {
-            content.glassEffect(glass, in: shape)
-        } else {
-            content
-                .background {
-                    CrestSurfaceLayer(shape: shape, tint: tint, hoverTint: isHovering ? CrestColor.hover : nil)
-                }
-                .onHover { isHovering = $0 }
-        }
+        content
+            .background {
+                CrestSurfaceLayer(shape: shape, tint: tint, hoverTint: isHovering ? CrestColor.hover : nil)
+            }
+            .onHover { isHovering = $0 }
     }
 }
 

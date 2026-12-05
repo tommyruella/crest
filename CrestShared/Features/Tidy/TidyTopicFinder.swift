@@ -12,6 +12,7 @@ import FoundationModels
 /// a time. In a small Space, tabs whose keyphrases are likely invented, such
 /// as a site's front page, are then checked one by one against the names.
 @available(macOS 26, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct TidyTopicFinder: Sendable {
     // MARK: - Static Variables
 
@@ -46,6 +47,7 @@ struct TidyTopicFinder: Sendable {
         options: [.caseInsensitive])
 
     /// Always pick the likeliest answer, so the same tabs tidy the same way.
+    @available(iOS 26.0, macOS 26.0, *)
     private static let options = GenerationOptions(samplingMode: .greedy)
 
     /// The most of a title the naming prompt shows, so a Space of long titles
@@ -57,6 +59,7 @@ struct TidyTopicFinder: Sendable {
 
     /// Naming reads tab titles as data to transform, which the default
     /// guardrails sometimes refuse.
+    @available(iOS 26.0, macOS 26.0, *)
     private static let namingModel = SystemLanguageModel(guardrails: .permissiveContentTransformations)
 
     private static var language: String {
