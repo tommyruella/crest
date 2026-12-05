@@ -165,7 +165,9 @@ final class TabTidying {
         _ candidates: [TidyTabCandidate], in spaceID: UUID, while mayDescribe: @escaping @MainActor () -> Bool
     ) {
         let wanted = isOn && Self.isModelAvailable && candidates.count >= Self.minimumDescribedTabCount
-        descriptions.describe(wanted ? candidates : [], in: spaceID, while: mayDescribe)
+        if #available(iOS 26.0, macOS 26.0, *) {
+            (descriptions as? TidyTabDescriptions)?.describe(wanted ? candidates : [], in: spaceID, while: mayDescribe)
+        }
     }
 
     /// Forgets every keyphrase, which describe what the person browsed, as
