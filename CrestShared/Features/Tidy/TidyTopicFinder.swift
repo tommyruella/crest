@@ -195,7 +195,7 @@ struct TidyTopicFinder: Sendable {
         }.joined(separator: "\n")
         // A few words a line, with room to spare: a cap that cut a name short
         // would leave its group unnamed.
-        let namingOptions = GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 64 + 24 * groups.count)
+        let namingOptions = GenerationOptions(sampling: .greedy, maximumResponseTokens: 64 + 24 * groups.count)
         let text = try await LanguageModelSession(model: Self.namingModel, instructions: Self.namingInstructions)
             .respond(to: prompt, options: namingOptions).content
         let lines = Self.runTogetherNames.stringByReplacingMatches(
@@ -204,7 +204,7 @@ struct TidyTopicFinder: Sendable {
         // a number does. A later one is a numbered tab the model echoed.
         var namesByNumber: [Int: String] = [:]
         var labeledNamesByNumber: [Int: String] = [:]
-        for line in lines.split(whereSeparator: \.isNewline).map(String.init) {
+        for line in lines.split(whereSeparator: { $0.isNewline }).map(String.init) {
             guard let match = Self.nameLine.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)),
                 let numberRange = Range(match.range(at: 2), in: line), let number = Int(line[numberRange]),
                 let nameRange = Range(match.range(at: 3), in: line)
