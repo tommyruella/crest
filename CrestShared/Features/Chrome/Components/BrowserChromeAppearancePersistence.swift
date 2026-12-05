@@ -35,7 +35,7 @@ struct BrowserChromeAppearancePersistence: ViewModifier {
         /// Crest's own radius.
         @ViewBuilder
         fileprivate func readsWindowCornerRadius(_ action: @escaping (CGFloat?) -> Void) -> some View {
-            if #available(macOS 26, *) {
+            if #available(iOS 26.0, macOS 26.0, *) {
                 onGeometryChange(for: CGFloat?.self) { proxy in
                     BrowserChromeAppearance.windowCornerRadius(from: proxy.containerCornerInsets)
                 } action: { radius in

@@ -39,7 +39,7 @@ final class TabTidying {
     /// Whether this device can run Apple's on-device model now: Apple
     /// Intelligence is on and its model is ready.
     static var isModelAvailable: Bool {
-        guard #available(macOS 26, *) else { return false }
+        guard #available(iOS 26.0, macOS 26.0, *) else { return false }
         return SystemLanguageModel.default.isAvailable
     }
 
@@ -176,7 +176,7 @@ final class TabTidying {
 
     /// Loads the model ahead of a likely Tidy.
     func prewarm() {
-        guard #available(macOS 26, *), isReady else { return }
+        guard #available(iOS 26.0, macOS 26.0, *), isReady else { return }
         TidyTopicFinder.prewarm()
     }
 
@@ -224,7 +224,7 @@ final class TabTidying {
     /// descriptions paused meanwhile. Throws `TidyUnavailable` while Tidy
     /// isn't ready, or the model's error when naming fails.
     func topics(for candidates: [TidyTabCandidate]) async throws -> [TidyTopic] {
-        guard #available(macOS 26, *), isReady, let embedder = wordTable.embedder else { throw TidyUnavailable() }
+        guard #available(iOS 26.0, macOS 26.0, *), isReady, let embedder = wordTable.embedder else { throw TidyUnavailable() }
         let tidied = Array(candidates.prefix(Self.maximumTidiedTabCount))
         let written = tidied.compactMap { candidate in
             if #available(iOS 26.0, *) { return (descriptions as? TidyTabDescriptions)?.keyphrases(for: candidate).map { (candidate.modelDescription, $0) } } else { return nil }

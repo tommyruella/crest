@@ -48,7 +48,9 @@ struct TidyTopicFinder: Sendable {
 
     /// Always pick the likeliest answer, so the same tabs tidy the same way.
     @available(iOS 26.0, macOS 26.0, *)
-    private static let options = GenerationOptions(samplingMode: .greedy)
+    private static var options: GenerationOptions {
+        GenerationOptions(sampling: .greedy)
+    }
 
     /// The most of a title the naming prompt shows, so a Space of long titles
     /// still fits the model's context.
