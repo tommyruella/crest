@@ -13,9 +13,7 @@ actor CloudKitBrowserCloudSyncRemoteService: BrowserCloudSyncRemoteService {
     }
 
     func hasRequiredEntitlement() -> Bool {
-        Self.currentProcessContainsContainer(
-            configuration.containerIdentifier
-        )
+        false
     }
 
     /// Whether a signed container entitlement value lists `containerIdentifier`.
@@ -25,26 +23,14 @@ actor CloudKitBrowserCloudSyncRemoteService: BrowserCloudSyncRemoteService {
     }
 
     func accountState() async throws -> CloudAccountState {
-        let container = cloudContainer()
-        database = container.privateCloudDatabase
-        let status = try await container.accountStatus()
-        return Self.accountState(for: status)
+        .noAccount
     }
 
     /// Every record in Crest's zone the core may read. One whose envelope is
     /// not Crest's is left out, as the core leaves out one whose payload it
     /// cannot read.
     func loadSnapshot() async throws -> [SyncRecord] {
-        let database = database ?? cloudContainer().privateCloudDatabase
-        self.database = database
-        do {
-            return try await BrowserCloudSnapshotLoader(
-                database: database,
-                codec: BrowserCloudRecordCodec(zoneName: configuration.zoneName)
-            ).load().records
-        } catch let error as CKError where error.code == .zoneNotFound {
-            return []
-        }
+        []
     }
 
     nonisolated func message(for error: any Error) -> String {
