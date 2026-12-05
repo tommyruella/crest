@@ -31,7 +31,7 @@ final class BrowserPageTranslation {
     /// that translate without their own interface arrived in macOS 26, so
     /// before it only the Translate action translates.
     static var canTranslateAutomatically: Bool {
-        if #available(macOS 26, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             true
         } else {
             false
@@ -332,7 +332,7 @@ final class BrowserPageTranslation {
         }
         #if !targetEnvironment(simulator)
             // The host asks only where ``canTranslateAutomatically``.
-            guard #available(macOS 26, *) else {
+            guard #available(iOS 26.0, macOS 26.0, *) else {
                 status = String(localized: "Automatic translation is unavailable. Tap Translate to try manually.")
                 return
             }
@@ -342,11 +342,13 @@ final class BrowserPageTranslation {
             status = String(localized: "Automatically translating to \(targetName)…")
             // This session cannot request downloads or present consent UI.
             let installedSession: TranslationSession
-            if #available(iOS 18.6, macOS 15.0, *), usesLowLatency(from: sourceID, to: target.minimalIdentifier) {
+            if #available(iOS 26.4, macOS 26.4, *), usesLowLatency(from: sourceID, to: target.minimalIdentifier) {
                 installedSession = TranslationSession(
                     installedSource: source, target: target, preferredStrategy: .lowLatency)
-            } else {
+            } else if #available(iOS 26.0, macOS 26.0, *) {
                 installedSession = TranslationSession(installedSource: source, target: target)
+            } else {
+                installedSession = nil
             }
             await run(using: installedSession, configuration: nil)
         #endif
@@ -384,7 +386,7 @@ final class BrowserPageTranslation {
             var next = lastConfiguration ?? .init()
             next.source = sourceID.isEmpty ? nil : .init(identifier: sourceID)
             next.target = .init(identifier: targetID)
-            if #available(iOS 18.6, macOS 15.0, *) {
+            if #available(iOS 26.4, macOS 26.4, *) {
                 next.preferredStrategy = usesLowLatency(from: sourceID, to: targetID) ? .lowLatency : .highFidelity
             }
             next.invalidate()
@@ -414,7 +416,7 @@ final class BrowserPageTranslation {
         do {
             if automatic {
                 let ready: Bool
-                if #available(macOS 26, *) {
+                if #available(iOS 26.0, macOS 26.0, *) {
                     ready = await session.isReady
                 } else {
                     ready = false
@@ -532,7 +534,7 @@ final class BrowserPageTranslation {
         guard isWorking || restoringCompleted else { return }
         // Before macOS 26 a session can't be stopped; the cleared token
         // drops whatever it still returns.
-        if #available(macOS 26, *) { session?.cancel() }
+        if #available(iOS 26.0, macOS 26.0, *) { session?.cancel() }
         session = nil
         configuration = nil
         isWorking = false

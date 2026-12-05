@@ -11,7 +11,7 @@ import FoundationModels
 /// actor, in milliseconds, then asks the model to name the clusters, a few at
 /// a time. In a small Space, tabs whose keyphrases are likely invented, such
 /// as a site's front page, are then checked one by one against the names.
-@available(macOS 26, *)
+@available(iOS 26.0, macOS 26.0, *)
 @available(iOS 26.0, macOS 26.0, *)
 struct TidyTopicFinder: Sendable {
     // MARK: - Static Variables

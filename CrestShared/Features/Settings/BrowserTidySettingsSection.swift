@@ -22,7 +22,7 @@ struct BrowserTidySettingsSection: View {
     }
 
     private var footnote: LocalizedStringKey {
-        guard #available(macOS 26, *) else { return "Requires macOS 26 or later." }
+        guard #available(iOS 26.0, macOS 26.0, *) else { return "Requires iOS 26 or later." }
         guard TabTidying.isModelAvailable else { return "Requires Apple Intelligence." }
         if tidying.isOn, tidying.wordTable.isDownloading {
             return "Downloading Tidy’s word list…"

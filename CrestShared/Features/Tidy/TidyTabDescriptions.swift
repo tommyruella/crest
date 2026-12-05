@@ -36,7 +36,7 @@ final class TidyTabDescriptions {
     private static let maximumRetries = 5
 
     /// Five short lines with room to spare, which stops a runaway answer.
-    @available(macOS 26, *)
+    @available(iOS 26.0, macOS 26.0, *)
     @available(iOS 26.0, macOS 26.0, *)
     private static var options: GenerationOptions {
         GenerationOptions(sampling: .greedy, maximumResponseTokens: 128)
@@ -134,7 +134,7 @@ final class TidyTabDescriptions {
         self.workerID = workerID
         worker = Task { [weak self] in
             while let self, !Task.isCancelled, self.pauseCount == 0, let candidate = self.nextCandidate() {
-                guard #available(macOS 26, *) else { break }
+                guard #available(iOS 26.0, macOS 26.0, *) else { break }
                 let keyphrases = await Self.keyphrases(describing: candidate)
                 guard !Task.isCancelled else { break }
                 // The model is busy or not ready: put the tab back behind
@@ -215,7 +215,7 @@ final class TidyTabDescriptions {
     /// Up to five keyphrases for `candidate`; none when the model declines,
     /// which leaves Tidy to read the tab's cleaned title instead; or nil when
     /// the model is busy or not ready, so the tab is described later.
-    @available(macOS 26, *)
+    @available(iOS 26.0, macOS 26.0, *)
     private static func keyphrases(describing candidate: TidyTabCandidate) async -> [String]? {
         do {
             let text = try await LanguageModelSession(
@@ -239,7 +239,7 @@ final class TidyTabDescriptions {
 
     /// Whether `error` says the model is busy, rate limited or not ready, rather
     /// than that it declines this tab.
-    @available(macOS 26, *)
+    @available(iOS 26.0, macOS 26.0, *)
     private static func isTemporary(_ error: any Error) -> Bool {
         switch error as? LanguageModelSession.GenerationError {
         case .rateLimited?, .concurrentRequests?, .assetsUnavailable?: return true

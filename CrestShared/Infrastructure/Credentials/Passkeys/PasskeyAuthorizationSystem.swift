@@ -3,7 +3,7 @@ import AuthenticationServices
 @MainActor
 enum BrowserPasskeyAuthorizationSystem {
     nonisolated static func deviceConfiguration() -> PasskeyDeviceConfiguration {
-        if #available(macOS 26.2, iOS 26.2, *) {
+        if #available(iOS 26.2, macOS 26.2, *) {
             return ASAuthorizationWebBrowserPublicKeyCredentialManager
                 .isDeviceConfiguredForPasskeys ? .configured : .notConfigured
         }
