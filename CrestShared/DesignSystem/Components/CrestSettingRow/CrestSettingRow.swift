@@ -47,7 +47,7 @@ struct CrestSettingRow<Control: View>: View {
     @ViewBuilder
     private var resetControl: some View {
         if let setting {
-            Button(action: setting.reset) {
+            Button(action: { setting.reset() }) {
                 Image(systemName: "arrow.counterclockwise")
                     .font(.system(size: 10, weight: .semibold))
                     .frame(width: 18, height: 18)
@@ -90,7 +90,7 @@ private struct CrestSettingResetContextMenu: ViewModifier {
     func body(content: Content) -> some View {
         content.contextMenu {
             if let setting, !setting.isDefault {
-                Button("Reset to Default", systemImage: "arrow.counterclockwise", action: setting.reset)
+                Button("Reset to Default", systemImage: "arrow.counterclockwise", action: { setting.reset() })
                     .crestMenuActionLabelStyle()
             }
         }

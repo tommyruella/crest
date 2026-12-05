@@ -16,10 +16,10 @@ struct CrestColorCountControls: View {
 
     var body: some View {
         HStack(spacing: CrestColorCountControlsMetrics.spacing) {
-            Button("Remove Color", systemImage: "minus", action: remove)
+            Button("Remove Color", systemImage: "minus", action: { remove() })
                 .disabled(!fill.canRemoveColor)
                 .help(Text("Remove Color"))
-            Button("Add Color", systemImage: "plus", action: add)
+            Button("Add Color", systemImage: "plus", action: { add() })
                 .disabled(!fill.canAddColor)
                 .help(Text("Add Color"))
         }

@@ -31,7 +31,7 @@ struct BrowserReloadControl: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Button(action: performPrimaryAction) {
+            Button(action: { performPrimaryAction() }) {
                 BrowserReloadFeedbackIcon(
                     systemName: symbolName,
                     pulse: reloadPulse,

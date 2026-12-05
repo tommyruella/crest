@@ -66,7 +66,7 @@ struct BrowserSpaceIconPicker: View {
     // MARK: - Actions - Drawing
 
     var body: some View {
-        Picker("Icon", selection: Binding(get: { shownKind }, set: choose)) {
+        Picker("Icon", selection: Binding(get: { shownKind }, set: { choose($0) })) {
             ForEach(BrowserSpaceIconKind.all) { Text($0.title).tag($0) }
         }
         .pickerStyle(.segmented)

@@ -37,7 +37,7 @@ struct CrestSettingsGroup<Preview: View, Content: View>: View {
             HStack(spacing: CrestSpacing.small) {
                 CrestSettingsSectionHeading(title: title)
                 Spacer(minLength: CrestSpacing.small)
-                Button("Reset", action: settings.resetAll)
+                Button("Reset", action: { settings.resetAll() })
                     .buttonStyle(.borderless)
                     .controlSize(.small)
                     .opacity(isModified ? 1 : 0)
