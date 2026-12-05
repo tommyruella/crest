@@ -46,7 +46,7 @@ struct MobileSplitBubbleBar<Bar: View>: View {
         let places = shown == nil ? [] : cards.indices.map { (CGFloat($0) - focus) * (1 - gathering) }
         let leadingSlot = slot(reaching: focus, gathering: gathering)
         let trailingSlot = slot(reaching: CGFloat(cards.count - 1) - focus, gathering: gathering)
-        GlassEffectContainer(spacing: Self.mergeSpacing) {
+        CrestGlassContainer(spacing: Self.mergeSpacing) {
             HStack(spacing: 0) {
                 Color.clear.frame(width: leadingSlot, height: 0)
                 bar
@@ -89,7 +89,7 @@ struct MobileSplitBubbleBar<Bar: View>: View {
                         if merging {
                             bubble
                         } else {
-                            GlassEffectContainer(spacing: 0) { bubble }
+                            CrestGlassContainer(spacing: 0) { bubble }
                         }
                     }
                     .offset(x: side * (bubble.reach - slot))

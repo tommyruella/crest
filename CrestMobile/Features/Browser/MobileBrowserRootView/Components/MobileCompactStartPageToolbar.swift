@@ -7,7 +7,7 @@ struct MobileCompactStartPageToolbar: View {
         HStack {
             Spacer()
 
-            GlassEffectContainer(spacing: 0) {
+            CrestGlassContainer(spacing: 0) {
                 MobileCompactIconButton(
                     title: "Tabs",
                     systemImage: "square.on.square",

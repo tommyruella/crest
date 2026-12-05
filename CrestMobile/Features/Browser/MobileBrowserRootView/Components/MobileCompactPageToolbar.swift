@@ -36,7 +36,7 @@ struct MobileCompactPageToolbar: View {
     var body: some View {
         HStack(spacing: MobileBrowserChromeLayout.compactToolbarSpacing) {
             if !controlPlacement.movesControlsToToolbar {
-                GlassEffectContainer(spacing: 0) {
+                CrestGlassContainer(spacing: 0) {
                     MobilePageHistoryControls(pageActions: pageActions, showHistory: showHistory)
                 }
             }
@@ -75,7 +75,7 @@ struct MobileCompactPageToolbar: View {
             .modifier(MobileTabSwipeShake(hits: tabSwipe.boundaryHits))
 
             if !controlPlacement.movesControlsToToolbar {
-                GlassEffectContainer(spacing: 0) {
+                CrestGlassContainer(spacing: 0) {
                     MobileCompactIconButton(
                         title: "Tabs",
                         systemImage: "square.on.square",
