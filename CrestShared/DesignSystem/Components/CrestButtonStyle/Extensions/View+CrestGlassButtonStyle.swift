@@ -6,7 +6,7 @@ extension View {
     /// which also reads over any ground.
     @ViewBuilder
     func crestGlassButtonStyle() -> some View {
-        if #available(macOS 26, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             buttonStyle(.glass)
         } else {
             buttonStyle(.bordered)
