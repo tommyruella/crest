@@ -11,13 +11,13 @@ struct BrowserSettingsNumberView: View {
 
     var body: some View {
         let setting = CrestSettingValue(
-            Binding(get: { number.value }, set: change), default: number.value)
+            Binding(get: { number.value }, set: { change($0) }), default: number.value)
         let title = LocalizedStringKey(row.title)
         CrestSettingSlider(
             title, value: setting,
             range: number.minimum...number.maximum,
             step: number.step,
-            readout: CrestSettingSliderReadout(label: readout),
+            readout: CrestSettingSliderReadout(label: { readout($0) }),
             identifier: row.item.accessibilityIdentifier,
             resetting: CrestResettableSetting(title: title, isDefault: row.reset == nil) {
                 if let reset = row.reset { presenter.commit(reset) }
