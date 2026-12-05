@@ -202,7 +202,22 @@ extension MobileBrowserRootModel {
     /// address first, so a page can open for it. False when a rule refused it.
     @discardableResult
     func submitAddress() -> Bool {
-        let input = address
+        let input = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !input.isEmpty else { return false }
+        if browser.shownTab == nil {
+            let resolvedURL: URL?
+            if let direct = URL(address: input) {
+                resolvedURL = direct
+            } else if let encoded = input.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
+                resolvedURL = URL(string: "https://www.google.com/search?q=\(encoded)")
+            } else {
+                resolvedURL = nil
+            }
+            if let resolvedURL {
+                openURL(resolvedURL)
+                return true
+            }
+        }
         browser.navigateSelectedTab(to: input)
         guard pages.selectAndNavigate(to: input) else { return false }
         address = (selectedPage?.live.displayURL ?? browser.shownTab?.address)?.absoluteString ?? input
