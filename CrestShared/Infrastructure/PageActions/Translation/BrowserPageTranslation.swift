@@ -345,10 +345,8 @@ final class BrowserPageTranslation {
             if #available(iOS 26.4, macOS 26.4, *), usesLowLatency(from: sourceID, to: target.minimalIdentifier) {
                 installedSession = TranslationSession(
                     installedSource: source, target: target, preferredStrategy: .lowLatency)
-            } else if #available(iOS 26.0, macOS 26.0, *) {
-                installedSession = TranslationSession(installedSource: source, target: target)
             } else {
-                installedSession = nil
+                installedSession = TranslationSession(installedSource: source, target: target)
             }
             await run(using: installedSession, configuration: nil)
         #endif
