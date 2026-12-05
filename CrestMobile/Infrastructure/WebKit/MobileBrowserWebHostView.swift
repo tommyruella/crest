@@ -46,6 +46,18 @@ final class MobileBrowserWebHostView: UIView {
         show(webView)
     }
 
+
+    private func applyObscuredInsets(_ insets: UIEdgeInsets) {
+        if #available(iOS 26.0, *) {
+            hostedWebView?.obscuredContentInsets = insets
+        } else {
+            let scrollView = hostedWebView?.scrollView
+            scrollView?.contentInsetAdjustmentBehavior = .never
+            scrollView?.contentInset = insets
+            scrollView?.verticalScrollIndicatorInsets = insets
+        }
+    }
+
     /// Lets go of the web view this host claimed. When it was showing it, the
     /// web view stops loading if `stopsLoading` asks, leaves, and moves to
     /// the newest other host that still claims it.
@@ -57,7 +69,7 @@ final class MobileBrowserWebHostView: UIView {
             hostedWebView.stopLoading()
         }
         if showsHostedWebView {
-            hostedWebView.obscuredContentInsets = .zero
+            applyObscuredInsets(.zero)
             hostedWebView.setMinimumViewportInset(
                 .zero,
                 maximumViewportInset: .zero
@@ -172,7 +184,7 @@ final class MobileBrowserWebHostView: UIView {
             viewportRange.minimum,
             maximumViewportInset: viewportRange.maximum
         )
-        hostedWebView.obscuredContentInsets = overlayInsets
+        applyObscuredInsets(overlayInsets)
         scrollView.contentInsetAdjustmentBehavior = .never
         scrollView.contentInset = overlayInsets
         scrollView.verticalScrollIndicatorInsets = overlayInsets
