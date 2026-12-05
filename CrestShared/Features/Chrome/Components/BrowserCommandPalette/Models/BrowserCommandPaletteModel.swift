@@ -305,7 +305,56 @@ final class BrowserCommandPaletteModel {
     /// Return runs the selected row, once the answer to what was typed arrived.
     func pressReturn(modifiers: EventModifiers = []) {
         let mask = ShortcutModifiers(paletteModifiers: modifiers)
-        waitForAnswer { [weak self] in self?.activateSelectedResult(modifiers: mask) }
+        if isCompletionSourceAvailable, items.indices.contains(selectedResultIndex), shownSequence == sequence {
+            activateSelectedResult(modifiers: mask)
+            return
+        }
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !isCompletionSourceAvailable || items.isEmpty {
+            if openDirectFallbackQuery(trimmed) {
+                return
+            }
+        }
+        waitForAnswer { [weak self] in
+            guard let self else { return }
+            if self.items.indices.contains(self.selectedResultIndex) {
+                self.activateSelectedResult(modifiers: mask)
+            } else {
+                _ = self.openDirectFallbackQuery(self.query.trimmingCharacters(in: .whitespacesAndNewlines))
+            }
+        }
+    }
+
+    @discardableResult
+    private func openDirectFallbackQuery(_ trimmed: String) -> Bool {
+        guard !trimmed.isEmpty else { return false }
+        let resolvedURL: URL?
+        if let direct = URL(address: trimmed) {
+            resolvedURL = direct
+        } else if let encoded = trimmed.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
+            resolvedURL = URL(string: "https://www.google.com/search?q=\(encoded)")
+        } else {
+            resolvedURL = nil
+        }
+        guard let url = resolvedURL else { return false }
+        if let tab = browser.shownTab, !tab.surface.showsPage {
+            _ = browser.navigateSelectedTab(to: url.absoluteString)
+            didCommit()
+            dismiss()
+            return true
+        }
+        if browser.openNewTab(url: url) != nil {
+            didCommit()
+            dismiss()
+            return true
+        }
+        if let firstSpace = browser.spaceModels.first,
+           browser.openNewTab(url: url, in: firstSpace.id) != nil {
+            didCommit()
+            dismiss()
+            return true
+        }
+        return false
     }
 
     /// Down moves to the next row, once the answer to what was typed arrived.
